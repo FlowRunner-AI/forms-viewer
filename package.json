@@ -1,0 +1,15 @@
+{
+  "name": "forms-viewer-site",
+  "private": true,
+  "description": "Cloudflare Pages site for published Flowrunner forms: the pinned @flowrunner/forms-viewer plus this environment's config",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@flowrunner/forms-viewer": "0.1.0"
+  }
+}
