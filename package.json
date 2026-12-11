@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "@flowrunner/forms-viewer": "0.1.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.168.0"
   }
 }

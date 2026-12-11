@@ -1,5 +1,5 @@
-// Builds the forms site for Cloudflare Pages: the pinned @flowrunner/forms-viewer files plus this environment's
-// config.js. Set CONSOLE_URL in the Pages project (Production: the prod Console, Preview: the dev Console).
+// Builds the forms site for Cloudflare (a Worker with static assets, see wrangler.jsonc): the pinned @flowrunner/forms-viewer files plus this environment's
+// config.js. Set CONSOLE_URL as a build variable (the Console origin this site reads forms from).
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -22,6 +22,10 @@ if (!fs.existsSync(site)) {
 
 fs.rmSync(out, { recursive: true, force: true })
 fs.cpSync(site, out, { recursive: true })
+// Workers static assets reject the package's Pages catch-all rewrite as a loop; wrangler.jsonc does it instead
+// (not_found_handling: single-page-application). _headers is supported as is.
+fs.rmSync(path.join(out, '_redirects'), { force: true })
+
 fs.writeFileSync(path.join(out, 'config.js'),
   `window.FLOWRUNNER_FORM_VIEWER_CONFIG = Object.freeze({ consoleUrl: ${ JSON.stringify(consoleUrl) } })\n`)
 

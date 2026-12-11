@@ -1,0 +1,16 @@
+// Deployed as a Worker with static assets (Workers Builds runs `npm run build`, then `npx wrangler deploy`).
+// The site is the files in dist/; no Worker code runs.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "forms-viewer",
+  "compatibility_date": "2026-11-30",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "dist",
+    // Every form address (/{workspaceId}/{formId}) is answered with index.html and status 200, address kept.
+    // Real files (/app.js, /styles.css, ...) are served first. This replaces the package's Pages-only _redirects.
+    "not_found_handling": "single-page-application"
+  }
+}
